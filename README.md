@@ -34,17 +34,27 @@ Langages : JavaScript (ES6+), HTML5, CSS3 (variables CSS, mise en page responsiv
 Déploiement : Vercel ( atelier-vera-mu.vercel.app )
 
 5. Installation et lancement en local
+
+
 ![alt text](<Screenshot 2026-12-04 021759-1.png>)
+
+
+
 Prérequis
-
 Node.js (version 18 ou supérieure recommandée)
-
 npm
-
 Étapes
+
+
 ![alt text](<Screenshot 2026-12-04 022054-1.png>)
 
 Pour vérifier la qualité du code et générer la version de production :
+
+
 ![alt text](<Screenshot 2026-12-04 022215-1.png>)
+
+
 6. Structure du projet
+
+
 ![alt text](<Screenshot 2026-12-04 022330-1.png>)
