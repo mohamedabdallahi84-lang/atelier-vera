@@ -27,7 +27,15 @@ export default function LiveJournal({ foundIds, onSpotAnomaly }) {
                 <tr
                   key={idx}
                   className={isImpossibleStamp ? `suspect-target ${isBug3Found ? 'found' : ''}` : ''}
-                  onClick={isImpossibleStamp ? () => onSpotAnomaly('bug-3-maths') : undefined}
+                 role="button"
+tabIndex={0}
+onClick={() => onSpotAnomaly('ID_ANOMALIE')}
+onKeyDown={(e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    onSpotAnomaly('ID_ANOMALIE');
+  }
+}}
                 >
                   <td>{item.date}</td>
                   <td>{item.entry}</td>

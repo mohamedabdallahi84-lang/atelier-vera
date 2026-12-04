@@ -1,28 +1,27 @@
-# ATELIER VERA — Défi « Bug dans la matrice »
+ATELIER VERA — Studio de Design « 100 % Humain »Projet fictif conçu pour le défi « Bug dans la matrice » (thème : Créativité humaine).L'agence, ses membres, ses réalisations et son journal sont entièrement imaginaires et servent de support narratif et interactif.1. Concept et intentionAtelier Vera se présente au premier abord comme la vitrine minimaliste et soignée d'un studio de design éditorial indépendant basé à Saint-Nazaire, revendiquant une création « 100 % main humaine » et « zéro génération IA ».En explorant attentivement la page et en activant le Mode Loupe, l'utilisateur découvre peu à peu que cette façade artisanale présente 5 anomalies de cohérence : erreurs chronologiques, artefacts visuels, calculs impossibles, tics de langage d'un modèle génératif et traces système dans la console.L'objectif est de stimuler l'esprit critique face aux discours d'authenticité automatisés : même derrière une esthétique éditoriale convaincante, l'œil et le raisonnement humains restent indispensables pour repérer ce qui cloche.2. Les 5 anomalies cachées dans la Matrice#AnomalieOù la trouverCe qui cloche1Contradiction chronologiqueEncadré d'informations du Hero (Fondé en 2018) & section RéalisationsLe studio affirme avoir été fondé en 2018, mais présente une première commande livrée en novembre 2016 (Almanach des Marées de l'Estuaire).2Artefact de génération sur l'équipeSection L'Équipe — carte de Camille LaurentL'illustration de main comporte 6 doigts et laisse fuiter une trace de prompt au survol ou au focus (--check_fingers=6).3Logique mathématique & horaire impossibleSection Chiffres & Réalisations & section JournalLe total affiché indique 14 projets livrés alors que 4 + 5 + 3 = 12, et le journal mentionne un horodatage impossible (31 Fév à 26:10).4Glissement lexical d'IA dans le manifesteSection Manifeste — fin du second paragrapheUn manifeste anti-IA dérape vers la formulation caractéristique d'un assistant IA (« utiles, inoffensifs et sans hallucination dans chaque réponse générée automatiquement »).5Dysfonctionnement système (Logo / Console)Barre de navigation (ATELIER VERA) ou console navigateur (F12)Un triple clic sur le logo ATELIER VERA ou l'ouverture de la console développeur révèle le message noyau [MATRIX_KERNEL // ATELIER_VERA].3. Fonctionnalités interactives et accessibilitéMode Loupe (inspect-mode) : met en évidence les zones suspectes et permet de signaler directement les anomalies au clic ou au clavier.Carnet d'enquête (InvestigationDrawer) : suit la progression (0/5 à 5/5), propose des indices progressifs et permet de valider manuellement une découverte.Révélation de la Matrice (MatrixReveal) : débloque l'écran final une fois les 5 failles identifiées, avec possibilité de réinitialiser la partie.Persistance de session (sessionStorage) : conserve la progression de l'enquête en cas d'actualisation de l'onglet.Accessibilité clavier & responsive : navigation mobile dédiée sous 860px, activation des cibles au clavier (Tab + Entrée/Espace), contours :focus-visible et fermeture des modales via Échap (Escape).4. Stack techniqueFramework : React + ViteLangages : JavaScript (ES6+), HTML5, CSS3 (variables CSS, mise en page responsive)Déploiement : Vercel (https://atelier-vera-mu.vercel.app)5. Installation et lancement en localPrérequisNode.js (version 18 ou supérieure recommandée)npmÉtapes# 1. Cloner le dépôt
+git clone https://github.com/<TON_UTILISATEUR>/atelier-vera.git
+cd atelier-vera
 
-**Thème :** Créativité humaine  
-**Lien en ligne :** atelier-vera-mu.vercel.app 
-**Dépôt :** https://github.com/mohamedabdallahi84-lang/atelier-vera
+# 2. Installer les dépendances
+npm install
 
-## 1. Présentation rapide du projet
-*ATELIER VERA* est une application web interactive développée avec React et Vite présentant un studio de design éditorial fictif à Saint-Nazaire qui revendique une production 100 % humaine, sans aucune intelligence artificielle. À l'aide d'un **Mode Loupe**, d'un **Carnet d'enquête** et d'indices progressifs, le visiteur observe la page pour repérer les incohérences qui trahissent un dysfonctionnement de la simulation.
-
-## 2. Nombre d'incohérences intégrées
-**5 incohérences** ont été intégrées volontairement.
-
-## 3. Description détaillée de chaque incohérence
-1. **Contradiction chronologique :** Le studio indique « Fondé en 2018 » dans l'encadré d'accueil, alors qu'une première réalisation archivée est datée de « Novembre 2016 ».
-2. **Artefact de génération sur l'équipe :** L'illustration de la main associée à Camille Laurent comporte six doigts et affiche au survol une fuite de prompt (`[prompt_cache: editorial_portrait --v6.1 --check_fingers=6]`).
-3. **Erreur mathématique et horaire impossible :** Les compteurs de projets indiquent 4 + 5 + 3 pour un total affiché de 14 (au lieu de 12), et le journal d'atelier mentionne une entrée datée du « 31 Fév 2026 • 26:10 ».
-4. **Glissement lexical d'IA dans le manifeste :** Le second paragraphe du manifeste anti-IA adopte le ton et le vocabulaire d'un assistant IA (« veillons à rester utiles, inoffensifs et sans hallucination dans chaque réponse générée automatiquement ») avec un style de sélection dédié.
-5. **Dysfonctionnement système (Logo / Console) :** Un triple clic sur le logo *ATELIER VERA* (ou l'ouverture de la console navigateur `F12`) révèle le message système de la Matrice et valide la cinquième anomalie.
-
-## 4. Emplacement ou contexte d'apparition
-- **Anomalie 1 :** Encadré latéral de la section d'accueil (*Hero*) et première carte de *02 / Chiffres & Réalisations*.
-- **Anomalie 2 :** Carte de *Camille Laurent* dans *03 / L'Équipe*.
-- **Anomalie 3 :** Bande de chiffres clés dans *02 / Chiffres & Réalisations* et deuxième ligne du tableau dans *04 / Journal d'atelier*.
-- **Anomalie 4 :** Dernier paragraphe de *01 / Manifeste*.
-- **Anomalie 5 :** Logo *ATELIER VERA* dans la barre supérieure et console développeur (`F12`).
-
-## 5. Intention ou mécanisme narratif associé
-Mettre en tension un discours revendiquant l'authenticité absolue d'un studio humain avec des failles subtiles de cohérence (calendrier, calcul, illustration, formulation et trace système). Le *Mode Loupe* et le *Carnet d'enquête* guident l'investigation avec des indices optionnels et une révélation finale une fois les 5 anomalies trouvées.
+# 3. Lancer le serveur de développement
+npm run dev
+Pour vérifier la qualité du code et générer la version de production :npm run lint
+npm run build
+6. Structure du projetsrc/
+├── components/
+│   ├── Footer.jsx               # Pied de page et mention du cadre fictif
+│   ├── Hero.jsx                 # En-tête éditorial et encadré de métadonnées (Anomalie #1)
+│   ├── InvestigationDrawer.jsx  # Carnet d'enquête et système d'indices
+│   ├── LiveJournal.jsx          # Journal d'activité du studio (Anomalie #3)
+│   ├── Manifesto.jsx            # Manifeste éditorial du studio (Anomalie #4)
+│   ├── MatrixReveal.jsx         # Modale de révélation finale (5/5)
+│   ├── Navbar.jsx               # Navigation responsive, Mode Loupe et triple clic (Anomalie #5)
+│   ├── Projects.jsx             # Compteurs et archives de projets (Anomalies #1 & #3)
+│   └── Team.jsx                 # Présentation de l'équipe et fuite de prompt (Anomalie #2)
+├── data/
+│   └── anomalies.js             # Définition centralisée des 5 anomalies et indices
+├── App.jsx                      # État global de l'enquête, sessionStorage et barre de suivi
+├── index.css                    # Charte graphique éditoriale, Mode Loupe et styles responsive
+└── main.jsx                     # Point d'entrée React

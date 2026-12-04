@@ -6,12 +6,23 @@ import Projects from './components/Projects';
 import Team from './components/Team';
 import LiveJournal from './components/LiveJournal';
 import Footer from './components/Footer';
-import InvestigationDrawer, { ANOMALIES } from './components/InvestigationDrawer';
+import InvestigationDrawer from './components/InvestigationDrawer';
 import MatrixReveal from './components/MatrixReveal';
+import { ANOMALIES } from './data/anomalies';
+
+const STORAGE_KEY = 'atelier_vera_found_anomalies_v1';
 
 export default function App() {
   const [inspectMode, setInspectMode] = useState(false);
-  const [foundIds, setFoundIds] = useState([]);
+  const [foundIds, setFoundIds] = useState(() => {
+    try {
+      const saved = sessionStorage.getItem(STORAGE_KEY);
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [revealOpen, setRevealOpen] = useState(false);
   const [bannerMessage, setBannerMessage] = useState(
@@ -21,6 +32,14 @@ export default function App() {
   useEffect(() => {
     document.body.classList.toggle('inspect-mode', inspectMode);
   }, [inspectMode]);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(foundIds));
+    } catch {
+      // Ignore les restrictions d'accès au sessionStorage
+    }
+  }, [foundIds]);
 
   useEffect(() => {
     console.info(
@@ -77,6 +96,11 @@ export default function App() {
     setFoundIds([]);
     setRevealOpen(false);
     setDrawerOpen(false);
+    try {
+      sessionStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore les restrictions d'accès au sessionStorage
+    }
     setBannerMessage('Enquête réinitialisée. Activez le Mode Loupe pour recommencer.');
   };
 

@@ -21,7 +21,15 @@ export default function Manifesto({ foundIds, onSpotAnomaly }) {
             </p>
             <p
               className={`llm-slip suspect-target ${isBug4Found ? 'found' : ''}`}
-              onClick={() => onSpotAnomaly('bug-4-manifeste')}
+              role="button"
+tabIndex={0}
+onClick={() => onSpotAnomaly('ID_ANOMALIE')}
+onKeyDown={(e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    onSpotAnomaly('ID_ANOMALIE');
+  }
+}}
             >
               Notre engagement reste inchangé : aucune automatisation créative ne remplace l&apos;œil
               d&apos;un designer. En tant que studio humain, nous veillons à rester utiles,

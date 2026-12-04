@@ -1,10 +1,42 @@
+import { useEffect, useRef } from 'react';
+
 export default function MatrixReveal({ isOpen, onClose, onReset }) {
+  const modalRef = useRef(null);
+  const previousFocusRef = useRef(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    previousFocusRef.current = document.activeElement;
+    modalRef.current?.focus();
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      if (previousFocusRef.current instanceof HTMLElement) {
+        previousFocusRef.current.focus();
+      }
+    };
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   return (
     <div className="drawer-backdrop" onClick={onClose}>
       <div
+        ref={modalRef}
         className="drawer-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Révélation de la matrice"
+        tabIndex={-1}
         style={{ borderColor: 'var(--accent-matrix)' }}
         onClick={(e) => e.stopPropagation()}
       >

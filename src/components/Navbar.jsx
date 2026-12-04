@@ -1,61 +1,51 @@
 import { useState } from 'react';
 
-export default function Navbar({
-  inspectMode,
-  onToggleInspect,
-  foundCount,
-  onOpenDrawer,
-  onTripleClickLogo,
-  foundIds,
-}) {
-  const [clicks, setClicks] = useState(0);
+export default function Navbar({ loupeActive, onToggleLoupe, onBrandTripleClick }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [clickCount, setClickCount] = useState(0);
 
-  const handleLogoClick = () => {
-    const next = clicks + 1;
-    setClicks(next);
+  const handleLogoClick = (e) => {
+    e.preventDefault();
+    const next = clickCount + 1;
+    setClickCount(next);
     if (next >= 3) {
-      setClicks(0);
-      onTripleClickLogo();
+      setClickCount(0);
+      onBrandTripleClick?.();
     }
   };
-
-  const isBug5Found = foundIds.includes('bug-5-console');
 
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <div
-          className={`brand-logo suspect-target ${isBug5Found ? 'found' : ''}`}
-          onClick={handleLogoClick}
-          title="Atelier Vera — Cliquez 3 fois pour vérifier l'intégrité système"
-        >
-          <span className="brand-dot" />
-          <span>ATELIER VERA</span>
-        </div>
+        <a href="#top" className="brand-logo" onClick={handleLogoClick}>
+          ATELIER VERA
+        </a>
 
-        <nav className="nav-links">
-          <a href="#manifeste">Manifeste</a>
-          <a href="#projets">Réalisations</a>
-          <a href="#equipe">Équipe</a>
-          <a href="#journal">Journal</a>
+        <nav className={`nav-links ${menuOpen ? 'is-open' : ''}`} aria-label="Navigation principale">
+          <a href="#manifeste" onClick={() => setMenuOpen(false)}>Manifeste</a>
+          <a href="#realisations" onClick={() => setMenuOpen(false)}>Réalisations</a>
+          <a href="#equipe" onClick={() => setMenuOpen(false)}>Équipe</a>
+          <a href="#journal" onClick={() => setMenuOpen(false)}>Journal</a>
         </nav>
 
-        <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+        <div className="nav-actions">
           <button
             type="button"
-            className={`inspect-toggle ${inspectMode ? 'active' : ''}`}
-            onClick={onToggleInspect}
+            className={`loupe-btn ${loupeActive ? 'active' : ''}`}
+            aria-pressed={loupeActive}
+            onClick={onToggleLoupe}
           >
-            {inspectMode ? 'Loupe : ON' : 'Mode Loupe'}
+            Mode Loupe
           </button>
 
           <button
             type="button"
-            className="btn-matrix"
-            style={{ color: 'var(--ink-primary)', borderColor: 'var(--ink-primary)' }}
-            onClick={onOpenDrawer}
+            className="menu-toggle-btn"
+            aria-expanded={menuOpen}
+            aria-label="Ouvrir le menu de navigation"
+            onClick={() => setMenuOpen((prev) => !prev)}
           >
-            Enquête ({foundCount}/5)
+            {menuOpen ? '✕' : '☰'}
           </button>
         </div>
       </div>

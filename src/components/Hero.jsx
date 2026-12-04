@@ -28,7 +28,15 @@ export default function Hero({ foundIds, onSpotAnomaly }) {
           </div>
           <div
             className={`hero-meta-row suspect-target ${isBug1Found ? 'found' : ''}`}
+            role="button"
+            tabIndex={0}
             onClick={() => onSpotAnomaly('bug-1-date')}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onSpotAnomaly('bug-1-date');
+              }
+            }}
           >
             <span>Fondation</span>
             <strong>Fondé en 2018</strong>

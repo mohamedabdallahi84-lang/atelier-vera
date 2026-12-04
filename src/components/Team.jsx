@@ -19,10 +19,18 @@ export default function Team({ foundIds, onSpotAnomaly }) {
           </div>
 
           {/* Anomalie #2 : Main à 6 doigts + fuite de prompt */}
-          <div
-            className={`member-card suspect-target ${isBug2Found ? 'found' : ''}`}
-            onClick={() => onSpotAnomaly('bug-2-portrait')}
-          >
+         <div
+  className={`member-card suspect-target ${isBug2Found ? 'found' : ''}`}
+  role="button"
+  tabIndex={0}
+  onClick={() => onSpotAnomaly('bug-2-portrait')}
+  onKeyDown={(e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onSpotAnomaly('bug-2-portrait');
+    }
+  }}
+>
             <div className="member-avatar">
               {/* Main stylisée avec 6 doigts */}
               <svg

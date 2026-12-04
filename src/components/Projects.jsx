@@ -62,7 +62,15 @@ export default function Projects({ foundIds, onSpotAnomaly }) {
               className={`project-card ${
                 project.hasDateConflict ? `suspect-target ${isBug1Found ? 'found' : ''}` : ''
               }`}
-              onClick={project.hasDateConflict ? () => onSpotAnomaly('bug-1-date') : undefined}
+              role="button"
+tabIndex={0}
+onClick={() => onSpotAnomaly('ID_ANOMALIE')}
+onKeyDown={(e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    onSpotAnomaly('ID_ANOMALIE');
+  }
+}}
             >
               <div>
                 <div className="project-tag">{project.tag}</div>
