@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ANOMALIES } from '../data/anomalies';
 
 export default function InvestigationDrawer({ isOpen, onClose, foundIds, onManualClaim }) {
-  const [revealedHints, setRevealedHints] = useState([]);
+  const [hintLevels, setHintLevels] = useState({});
   const modalRef = useRef(null);
   const previousFocusRef = useRef(null);
 
@@ -31,10 +31,8 @@ export default function InvestigationDrawer({ isOpen, onClose, foundIds, onManua
 
   if (!isOpen) return null;
 
-  const toggleHint = (id) => {
-    setRevealedHints((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+  const revealNextHint = (id, max) => {
+    setHintLevels((prev) => ({ ...prev, [id]: Math.min((prev[id] || 0) + 1, max) }));
   };
 
   return (
@@ -48,8 +46,17 @@ export default function InvestigationDrawer({ isOpen, onClose, foundIds, onManua
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-          <h3>Carnet d&apos;enquête — {foundIds.length} / 5 anomalies repérées</h3>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            marginBottom: '16px',
+          }}
+        >
+          <h3>
+            Carnet d&apos;enquête — {foundIds.length} / {ANOMALIES.length} anomalies repérées
+          </h3>
           <button type="button" className="inspect-toggle" onClick={onClose}>
             Fermer
           </button>
@@ -62,42 +69,57 @@ export default function InvestigationDrawer({ isOpen, onClose, foundIds, onManua
 
         {ANOMALIES.map((anom) => {
           const isFound = foundIds.includes(anom.id);
-          const showHint = revealedHints.includes(anom.id);
+          const level = hintLevels[anom.id] || 0;
+          const canShowMore = level < anom.hints.length;
 
           return (
             <div key={anom.id} className={`clue-item ${isFound ? 'solved' : ''}`}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '12px',
+                }}
+              >
                 <strong>{anom.title}</strong>
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem' }}>
                   {isFound ? 'TROUVÉE ✓' : 'À DÉCOUVRIR'}
                 </span>
               </div>
 
-              <div style={{ marginTop: '10px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                <button
-                  type="button"
-                  className="inspect-toggle"
-                  onClick={() => toggleHint(anom.id)}
-                >
-                  {showHint ? 'Masquer l’indice' : 'Voir un indice'}
-                </button>
-
-                {!isFound && (
+              {!isFound && (
+                <div style={{ marginTop: '10px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                   <button
                     type="button"
                     className="inspect-toggle"
-                    onClick={() => onManualClaim(anom.id)}
+                    disabled={!canShowMore}
+                    onClick={() => revealNextHint(anom.id, anom.hints.length)}
                   >
-                    Marquer comme trouvée
+                    {level === 0 ? 'Voir un indice' : canShowMore ? 'Indice suivant' : 'Plus d’indice'}
                   </button>
-                )}
-              </div>
 
-              {showHint && (
-                <p style={{ marginTop: '10px', fontSize: '0.88rem', color: 'var(--ink-secondary)' }}>
-                  <strong>Indice :</strong> {anom.hint}
-                </p>
+                  {level >= 2 && (
+                    <button
+                      type="button"
+                      className="inspect-toggle"
+                      onClick={() => onManualClaim(anom.id)}
+                    >
+                      Révéler la solution
+                    </button>
+                  )}
+                </div>
               )}
+
+              {!isFound &&
+                anom.hints.slice(0, level).map((hint, i) => (
+                  <p
+                    key={i}
+                    style={{ marginTop: '10px', fontSize: '0.88rem', color: 'var(--ink-secondary)' }}
+                  >
+                    <strong>Indice {i + 1} :</strong> {hint}
+                  </p>
+                ))}
 
               {isFound && (
                 <p style={{ marginTop: '8px', fontSize: '0.86rem', color: 'var(--accent-matrix)' }}>

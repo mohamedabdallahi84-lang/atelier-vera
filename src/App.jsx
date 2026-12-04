@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ANOMALIES } from './data/anomalies';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Manifesto from './components/Manifesto';
@@ -8,113 +9,85 @@ import LiveJournal from './components/LiveJournal';
 import Footer from './components/Footer';
 import InvestigationDrawer from './components/InvestigationDrawer';
 import MatrixReveal from './components/MatrixReveal';
-import { ANOMALIES } from './data/anomalies';
 
 const STORAGE_KEY = 'atelier_vera_found_anomalies_v1';
 
+function readInitialFoundIds() {
+  try {
+    const raw = sessionStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const validIds = new Set(ANOMALIES.map((a) => a.id));
+    return [...new Set(parsed.filter((id) => validIds.has(id)))];
+  } catch {
+    return [];
+  }
+}
+
 export default function App() {
+  const [foundIds, setFoundIds] = useState(readInitialFoundIds);
   const [inspectMode, setInspectMode] = useState(false);
-  const [foundIds, setFoundIds] = useState(() => {
-    try {
-      const saved = sessionStorage.getItem(STORAGE_KEY);
-      const parsed = saved ? JSON.parse(saved) : [];
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
-  });
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [revealOpen, setRevealOpen] = useState(false);
-  const [bannerMessage, setBannerMessage] = useState(
-    'Activez le Mode Loupe et cliquez sur ce qui cloche dans la matrice.'
-  );
 
-  useEffect(() => {
-    document.body.classList.toggle('inspect-mode', inspectMode);
-  }, [inspectMode]);
-
-  useEffect(() => {
-    try {
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(foundIds));
-    } catch {
-      // Ignore les restrictions d'accès au sessionStorage
-    }
-  }, [foundIds]);
-
+  // Anomalie #5 : message système visible dans la console développeur
   useEffect(() => {
     console.info(
       '%c[MATRIX_KERNEL // ATELIER_VERA]',
       'color: #00a86b; font-weight: bold; font-size: 13px;'
     );
     console.info(
-      'Alerte : l’agence « 100 % humaine » présente des anomalies de cohérence. Anomalie #5 détectée si vous lisez ceci !'
+      'Alerte : l’agence « 100 % humaine » présente des anomalies de cohérence. Anomalie #5 détectée si vous lisez ceci.'
     );
   }, []);
 
-  const registerAnomaly = (id, customText) => {
-    setFoundIds((prev) => {
-      if (prev.includes(id)) {
-        setBannerMessage('Cette anomalie est déjà enregistrée dans votre carnet.');
-        return prev;
-      }
-      const updated = [...prev, id];
-      setBannerMessage(customText || `Anomalie détectée (${updated.length}/5) !`);
-      if (updated.length === 5) {
-        setRevealOpen(true);
-      }
-      return updated;
-    });
-  };
-
-  const handleSpotAnomaly = (id) => {
-    if (!inspectMode) {
-      setBannerMessage(
-        'Astuce : activez d’abord le bouton « Mode Loupe » pour signaler une anomalie.'
-      );
-      return;
+  // Sauvegarde de la progression
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(foundIds));
+    } catch {
+      // Stockage indisponible : on ignore
     }
-    registerAnomaly(id);
-  };
+  }, [foundIds]);
 
-  const handleTripleClickLogo = () => {
-    registerAnomaly(
-      'bug-5-console',
-      'Triple clic sur le logo : accès au journal système de la Matrice débloqué (Anomalie #5) !'
-    );
-  };
+  // Mode Loupe : classe sur le body
+  useEffect(() => {
+    document.body.classList.toggle('inspect-mode', inspectMode);
+    return () => {
+      document.body.classList.remove('inspect-mode');
+    };
+  }, [inspectMode]);
 
-  const handleQuickHint = () => {
-    const nextUnsolved = ANOMALIES.find((a) => !foundIds.includes(a.id));
-    if (!nextUnsolved) {
+  function handleSpotAnomaly(id) {
+    if (!ANOMALIES.some((a) => a.id === id)) return;
+    if (foundIds.includes(id)) return;
+
+    const next = [...foundIds, id];
+    setFoundIds(next);
+    if (next.length === ANOMALIES.length) {
       setRevealOpen(true);
-      return;
     }
-    setBannerMessage(`Indice (${nextUnsolved.title}) : ${nextUnsolved.hint}`);
-  };
+  }
 
-  const handleReset = () => {
+  function handleReset() {
     setFoundIds([]);
     setRevealOpen(false);
-    setDrawerOpen(false);
     try {
       sessionStorage.removeItem(STORAGE_KEY);
     } catch {
-      // Ignore les restrictions d'accès au sessionStorage
+      // Stockage indisponible : on ignore
     }
-    setBannerMessage('Enquête réinitialisée. Activez le Mode Loupe pour recommencer.');
-  };
+  }
 
-  const allFound = foundIds.length === 5;
+  const allFound = foundIds.length === ANOMALIES.length;
 
   return (
-    <>
+    <div className={inspectMode ? 'loupe-active' : ''}>
       <Navbar
-        inspectMode={inspectMode}
-        onToggleInspect={() => setInspectMode((v) => !v)}
-        foundCount={foundIds.length}
-        onOpenDrawer={() => setDrawerOpen(true)}
-        onTripleClickLogo={handleTripleClickLogo}
-        foundIds={foundIds}
+        loupeActive={inspectMode}
+        onToggleLoupe={() => setInspectMode((v) => !v)}
+        onBrandTripleClick={() => handleSpotAnomaly('bug-5-console')}
       />
 
       <main>
@@ -128,42 +101,43 @@ export default function App() {
       <Footer />
 
       <div className={`investigation-bar ${allFound ? 'complete' : ''}`}>
-        <div className="container investigation-inner">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-            <div className="tracker-pills">
-              {[1, 2, 3, 4, 5].map((num) => (
-                <span
-                  key={num}
-                  className={`pill ${foundIds.length >= num ? 'solved' : ''}`}
-                >
-                  {num}
-                </span>
-              ))}
-            </div>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.82rem' }}>
-              {allFound
-                ? 'Bravo ! Les 5 failles de la matrice ont été percées à jour.'
-                : bannerMessage}
-            </span>
+        <div className="investigation-inner">
+          <div>
+            <strong>
+              Enquête : {foundIds.length}/{ANOMALIES.length} anomalies détectées
+            </strong>
           </div>
 
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            {!allFound && (
-              <button type="button" className="btn-matrix" onClick={handleQuickHint}>
-                Indice
-              </button>
-            )}
-            {allFound && (
-              <button type="button" className="btn-matrix" onClick={() => setRevealOpen(true)}>
-                Voir la révélation
-              </button>
-            )}
+          <div className="tracker-pills" aria-label="Progression des anomalies">
+            {ANOMALIES.map((item, index) => {
+              const solved = foundIds.includes(item.id);
+              return (
+                <span key={item.id} className={`pill ${solved ? 'solved' : ''}`}>
+                  {solved ? '✓' : index + 1}
+                </span>
+              );
+            })}
+          </div>
+
+          <div style={{ display: 'flex', gap: '8px' }}>
             <button
               type="button"
               className="btn-matrix"
               onClick={() => setDrawerOpen(true)}
             >
-              Carnet ({foundIds.length}/5)
+              Carnet d’enquête
+            </button>
+            {allFound && (
+              <button
+                type="button"
+                className="btn-matrix"
+                onClick={() => setRevealOpen(true)}
+              >
+                Révélation
+              </button>
+            )}
+            <button type="button" className="btn-matrix" onClick={handleReset}>
+              Réinitialiser
             </button>
           </div>
         </div>
@@ -171,11 +145,9 @@ export default function App() {
 
       <InvestigationDrawer
         isOpen={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
         foundIds={foundIds}
-        onManualClaim={(id) =>
-          registerAnomaly(id, 'Anomalie validée depuis le carnet d’enquête.')
-        }
+        onClose={() => setDrawerOpen(false)}
+        onManualClaim={handleSpotAnomaly}
       />
 
       <MatrixReveal
@@ -183,6 +155,6 @@ export default function App() {
         onClose={() => setRevealOpen(false)}
         onReset={handleReset}
       />
-    </>
+    </div>
   );
 }

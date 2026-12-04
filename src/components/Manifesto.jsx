@@ -1,6 +1,10 @@
 export default function Manifesto({ foundIds, onSpotAnomaly }) {
   const isBug4Found = foundIds.includes('bug-4-manifeste');
 
+  function handleSpot() {
+    onSpotAnomaly('bug-4-manifeste');
+  }
+
   return (
     <section id="manifeste">
       <div className="container">
@@ -19,17 +23,19 @@ export default function Manifesto({ foundIds, onSpotAnomaly }) {
               un éditeur. Nous assumons les hésitations, les ratures et les choix tranchés qui
               donnent du caractère à une marque.
             </p>
+
+            {/* Anomalie #4 : glissement lexical typique d'un assistant IA */}
             <p
               className={`llm-slip suspect-target ${isBug4Found ? 'found' : ''}`}
               role="button"
-tabIndex={0}
-onClick={() => onSpotAnomaly('ID_ANOMALIE')}
-onKeyDown={(e) => {
-  if (e.key === 'Enter' || e.key === ' ') {
-    e.preventDefault();
-    onSpotAnomaly('ID_ANOMALIE');
-  }
-}}
+              tabIndex={0}
+              onClick={handleSpot}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleSpot();
+                }
+              }}
             >
               Notre engagement reste inchangé : aucune automatisation créative ne remplace l&apos;œil
               d&apos;un designer. En tant que studio humain, nous veillons à rester utiles,

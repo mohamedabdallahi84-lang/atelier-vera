@@ -37,6 +37,7 @@ export default function Projects({ foundIds, onSpotAnomaly }) {
           className={`stats-strip suspect-target ${isBug3Found ? 'found' : ''}`}
           role="button"
           tabIndex={0}
+          aria-label="Inspecter la statistique des projets livrés"
           onClick={() => onSpotAnomaly('bug-3-maths')}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -71,6 +72,7 @@ export default function Projects({ foundIds, onSpotAnomaly }) {
                 className={`project-card suspect-target ${isBug1Found ? 'found' : ''}`}
                 role="button"
                 tabIndex={0}
+                aria-label={`Inspecter le projet ${project.title}`}
                 onClick={() => onSpotAnomaly('bug-1-date')}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {

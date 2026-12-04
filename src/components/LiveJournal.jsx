@@ -22,20 +22,31 @@ export default function LiveJournal({ foundIds, onSpotAnomaly }) {
           </thead>
           <tbody>
             {LOGS.map((item, idx) => {
+              // Anomalie #3 : horodatage impossible (31 février, 26h10)
               const isImpossibleStamp = item.date.includes('31 Fév');
+
+              if (!isImpossibleStamp) {
+                return (
+                  <tr key={idx}>
+                    <td>{item.date}</td>
+                    <td>{item.entry}</td>
+                  </tr>
+                );
+              }
+
               return (
                 <tr
                   key={idx}
-                  className={isImpossibleStamp ? `suspect-target ${isBug3Found ? 'found' : ''}` : ''}
-                 role="button"
-tabIndex={0}
-onClick={() => onSpotAnomaly('ID_ANOMALIE')}
-onKeyDown={(e) => {
-  if (e.key === 'Enter' || e.key === ' ') {
-    e.preventDefault();
-    onSpotAnomaly('ID_ANOMALIE');
-  }
-}}
+                  className={`suspect-target ${isBug3Found ? 'found' : ''}`}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => onSpotAnomaly('bug-3-maths')}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onSpotAnomaly('bug-3-maths');
+                    }
+                  }}
                 >
                   <td>{item.date}</td>
                   <td>{item.entry}</td>

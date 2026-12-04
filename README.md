@@ -1,60 +1,119 @@
-ATELIER VERA — Studio de Design « 100 % Humain »
+# ATELIER VERA — Studio de design « 100 % Humain »
 
-Projet fictif conçu pour le défi « Bug dans la matrice » (thème : Créativité humaine).
+Projet fictif conçu pour le défi **« Bug dans la matrice »** (hub CESI Saint-Nazaire, thème : Créativité humaine) de la Nuit de l'Info 2026.
 
-L'agence, ses membres, ses réalisations et son journal sont entièrement imaginaires et servent de support narratif et interactif.
+🔗 **Démo en ligne : https://atelier-vera-mu.vercel.app**
 
-1. Concept et intention
+> L'agence, ses membres, ses réalisations et son journal sont entièrement imaginaires et servent de support narratif et interactif.
 
-Atelier Vera se présente au premier abord comme la vitrine minimaliste et soignée d'un studio de design éditorial indépendant basé à Saint-Nazaire, revendiquant une création « 100 % main humaine » et « zéro génération IA ».
+---
 
-En explorant attentivement la page et en activant le Mode Loupe, l'utilisateur découvre peu à peu que cette façade artisanale présente 5 anomalies de cohérence : erreurs chronologiques, artefacts visuels, calculs impossibles, tics de langage d'un modèle génératif et traces système dans la console.
+## 1. Présentation rapide du projet
 
-L'objectif est de stimuler l'esprit critique face aux discours d'authenticité automatisés : même derrière une esthétique éditoriale convaincante, l'œil et le raisonnement humains restent indispensables pour repérer ce qui cloche.
+Atelier Vera se présente comme la vitrine minimaliste d'un studio de design éditorial indépendant basé à Saint-Nazaire, qui revendique une création « 100 % main humaine » et « zéro génération IA ».
 
-2. Les 5 anomalies cachées dans la Matrice
-3. Fonctionnalités interactives et accessibilité
+En explorant attentivement la page, le visiteur découvre que cette façade artisanale cache **5 incohérences** : une erreur chronologique, un artefact visuel typique de l'IA, des chiffres impossibles, un glissement de vocabulaire d'assistant IA et une trace système dans la console.
 
-Mode Loupe (inspect-mode) : met en évidence les zones suspectes et permet de signaler directement les anomalies au clic ou au clavier.
+**Intention :** stimuler l'esprit critique face aux discours d'authenticité. Même derrière une esthétique convaincante, l'œil et le raisonnement humains restent indispensables pour repérer ce qui cloche.
 
-Carnet d'enquête (InvestigationDrawer) : suit la progression (0/5 à 5/5), propose des indices progressifs et permet de valider manuellement une découverte.
+---
 
-Révélation de la Matrice (MatrixReveal) : débloque l'écran final une fois les 5 failles identifiées, avec possibilité de réinitialiser la partie.
+## 2. Les 5 anomalies cachées dans la Matrice
 
-Persistance de session (sessionStorage) : conserve la progression de l'enquête en cas d'actualisation de l'onglet.
+**Nombre d'incohérences intégrées : 5**
 
-Accessibilité clavier & responsive : navigation mobile dédiée sous 860px, activation des cibles au clavier (Tab + Entrée/Espace), contours :focus-visible et fermeture des modales via Échap (Escape).
+### Anomalie 1 — Contradiction chronologique
+- **Description :** le studio affiche « Fondé en 2018 », mais présente comme première commande un projet livré en **novembre 2016**.
+- **Emplacement :** encadré d'informations du hero (« Fondation ») et carte « Almanach des Marées de l'Estuaire » (section Réalisations).
+- **Intention narrative :** un studio qui vante son authenticité se contredit sur sa propre histoire.
 
-4. Stack technique
+### Anomalie 2 — Artefact de génération sur l'équipe
+- **Description :** la main du portrait de Camille Laurent comporte **6 doigts**, et une trace de prompt (`--check_fingers=6`) apparaît au survol.
+- **Emplacement :** section « L'Équipe », carte de Camille Laurent.
+- **Intention narrative :** cet artefact est typique des images générées par IA, ce qui dément le discours « zéro génération IA ».
 
-Framework : React + Vite
+### Anomalie 3 — Logique mathématique et horaire impossibles
+- **Description :** 4 + 5 + 3 = 12, mais le total affiché est **14**. Le journal contient aussi l'horodatage **« 31 Fév 2026 • 26:10 »**.
+- **Emplacement :** bandeau de chiffres (section Réalisations) et tableau du Journal d'atelier.
+- **Intention narrative :** une production « artisanale mesurée » dont les chiffres et les dates sont produits par une machine.
 
-Langages : JavaScript (ES6+), HTML5, CSS3 (variables CSS, mise en page responsive)
+### Anomalie 4 — Glissement lexical d'IA dans le manifeste
+- **Description :** la fin du second paragraphe parle d'être « utiles, inoffensifs et sans hallucination dans chaque réponse générée automatiquement ».
+- **Emplacement :** section « Manifeste », second paragraphe.
+- **Intention narrative :** un texte anti-IA qui adopte le vocabulaire d'un assistant IA trahit son origine.
 
-Déploiement : Vercel ( atelier-vera-mu.vercel.app )
+### Anomalie 5 — Dysfonctionnement système (logo / console)
+- **Description :** un message système « MATRIX_KERNEL » est affiché dans la console du navigateur. Un triple clic sur le logo valide aussi cette anomalie.
+- **Emplacement :** console développeur (F12) et logo « ATELIER VERA » de la barre de navigation.
+- **Intention narrative :** la façade se fissure côté technique, ce qui renforce l'idée d'une simulation prise en défaut.
 
-5. Installation et lancement en local
+---
 
+## 3. Mécanisme d'enquête et accessibilité
 
-![alt text](<Screenshot 2026-12-04 021759-1.png>)
+- **Mode Loupe :** met en évidence les zones suspectes et permet de signaler une anomalie au clic ou au clavier.
+- **Carnet d'enquête :** suit la progression (0/5 à 5/5), propose des indices progressifs et permet de valider manuellement une découverte.
+- **Révélation de la Matrice :** écran final débloqué lorsque les 5 anomalies sont identifiées, avec possibilité de réinitialiser la partie.
+- **Persistance :** la progression est conservée dans `sessionStorage` en cas d'actualisation.
+- **Accessibilité :** navigation complète au clavier (Tab + Entrée/Espace), contours `:focus-visible`, fermeture des fenêtres avec Échap, menu mobile sous 860 px.
 
+---
 
+## 4. Stack technique
 
-Prérequis
-Node.js (version 18 ou supérieure recommandée)
-npm
-Étapes
+- **Framework :** React 19 + Vite
+- **Langages :** JavaScript (ES6+), HTML5, CSS3 (variables CSS, responsive)
+- **Qualité du code :** oxlint
+- **Déploiement :** Vercel
 
+---
 
-![alt text](<Screenshot 2026-12-04 022054-1.png>)
+## 5. Installation et lancement en local
+
+**Prérequis :** Node.js 18 ou supérieur, npm.
+
+```bash
+npm install
+npm run dev
+```
 
 Pour vérifier la qualité du code et générer la version de production :
 
+```bash
+npm run lint
+npm run build
+```
 
-![alt text](<Screenshot 2026-12-04 022215-1.png>)
+---
 
+## 6. Structure du projet
 
-6. Structure du projet
+```text
+atelier-vera/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── Hero.jsx
+│   │   ├── Manifesto.jsx
+│   │   ├── Projects.jsx
+│   │   ├── Team.jsx
+│   │   ├── LiveJournal.jsx
+│   │   ├── InvestigationDrawer.jsx
+│   │   ├── MatrixReveal.jsx
+│   │   └── Footer.jsx
+│   ├── data/
+│   │   └── anomalies.js
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+├── index.html
+└── package.json
+```
 
+---
 
-![alt text](<Screenshot 2026-12-04 022330-1.png>)
+## 7. Équipe
+
+Projet réalisé pendant la Nuit de l'Info 2026 par l'équipe **[PROTOTYPE]**.

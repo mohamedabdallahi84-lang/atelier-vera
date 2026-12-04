@@ -153,6 +153,10 @@ h2 {
   background: var(--ink-primary);
   color: var(--bg-paper);
 }
+.inspect-toggle:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
 
 /* Éléments suspects cliquables en mode inspection */
 .suspect-target {
@@ -163,13 +167,12 @@ h2 {
 
 body.inspect-mode .suspect-target {
   cursor: crosshair;
-  outline: 1px dashed rgba(200, 62, 43, 0.45);
-  outline-offset: 3px;
 }
 
 body.inspect-mode .suspect-target:hover {
   background-color: rgba(200, 62, 43, 0.08);
   outline: 1px solid var(--accent-red);
+  outline-offset: 3px;
 }
 
 .suspect-target.found {
@@ -331,10 +334,8 @@ body.inspect-mode .suspect-target:hover {
 }
 
 .member-card:hover .prompt-leak,
-.team-card:hover .prompt-leak,
-.team-card:focus-within .prompt-leak,
-.loupe-active .prompt-leak,
-.anomaly-found .prompt-leak {
+.member-card:focus-within .prompt-leak,
+.member-card.found .prompt-leak {
   opacity: 1;
   max-height: 60px;
   color: var(--accent-red);
