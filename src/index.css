@@ -27,7 +27,11 @@ html {
 body {
   line-height: 1.6;
   overflow-x: hidden;
-  padding-bottom: 80px;
+  padding-bottom: 104px;
+}
+
+section[id] {
+  scroll-margin-top: 84px;
 }
 
 /* Grille & Conteneurs */
@@ -52,7 +56,8 @@ section {
   display: block;
 }
 
-h1, h2 {
+h1,
+h2 {
   font-family: var(--font-serif);
   font-weight: 400;
   line-height: 1.05;
@@ -83,13 +88,10 @@ h2 {
   align-items: center;
   height: 68px;
 }
+
 .brand-logo {
   color: inherit;
   text-decoration: none;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-}
-.brand-logo {
   font-family: var(--font-mono);
   font-weight: 500;
   font-size: 0.95rem;
@@ -124,6 +126,15 @@ h2 {
 
 .nav-links a:hover {
   color: var(--accent-red);
+}
+
+.menu-toggle-btn {
+  display: none;
+  background: transparent;
+  border: 1px solid currentColor;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 1rem;
 }
 
 /* Mode loupe / inspection */
@@ -312,13 +323,20 @@ body.inspect-mode .suspect-target:hover {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--ink-secondary);
-  opacity: 0.35;
-  transition: opacity 0.25s ease, color 0.25s ease;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.2s ease, max-height 0.2s ease, color 0.2s ease;
   margin-top: 10px;
 }
 
-.member-card:hover .prompt-leak {
+.member-card:hover .prompt-leak,
+.team-card:hover .prompt-leak,
+.team-card:focus-within .prompt-leak,
+.loupe-active .prompt-leak,
+.anomaly-found .prompt-leak {
   opacity: 1;
+  max-height: 60px;
   color: var(--accent-red);
 }
 
@@ -442,6 +460,14 @@ body.inspect-mode .suspect-target:hover {
   border-left: 4px solid var(--accent-matrix);
 }
 
+.suspect-target:focus-visible,
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #141413;
+  outline-offset: 3px;
+}
+
 @media (max-width: 860px) {
   .hero-grid,
   .manifesto-grid,
@@ -449,37 +475,11 @@ body.inspect-mode .suspect-target:hover {
   .team-grid {
     grid-template-columns: 1fr;
   }
+
   .stats-strip {
     grid-template-columns: repeat(2, 1fr);
   }
-  .nav-links a {
-    display: none;
-  }
-}
-.prompt-leak {
-  opacity: 0;
-  max-height: 0;
-  overflow: hidden;
-  transition: opacity 0.2s ease, max-height 0.2s ease;
-}
 
-.team-card:hover .prompt-leak,
-.team-card:focus-within .prompt-leak,
-.loupe-active .prompt-leak,
-.anomaly-found .prompt-leak {
-  opacity: 1;
-  max-height: 60px;
-}
-.menu-toggle-btn {
-  display: none;
-  background: transparent;
-  border: 1px solid currentColor;
-  padding: 6px 10px;
-  cursor: pointer;
-  font-size: 1rem;
-}
-
-@media (max-width: 860px) {
   .menu-toggle-btn {
     display: inline-flex;
     align-items: center;
@@ -495,7 +495,7 @@ body.inspect-mode .suspect-target:hover {
     flex-direction: column;
     gap: 12px;
     padding: 16px 20px;
-    background: var(--paper, #f5f2eb);
+    background: var(--bg-paper, #f5f2eb);
     border-bottom: 1px solid rgba(20, 20, 19, 0.15);
     z-index: 40;
   }
@@ -505,22 +505,10 @@ body.inspect-mode .suspect-target:hover {
   }
 }
 
-/* Évite que la barre d'enquête en bas cache le contenu ou les boutons */
-body {
-  padding-bottom: 104px;
-}
-
 @media (max-height: 680px) {
   .investigation-bar,
   .bottom-bar {
     padding-top: 8px;
     padding-bottom: 8px;
   }
-}
-.suspect-target:focus-visible,
-button:focus-visible,
-a:focus-visible,
-[role="button"]:focus-visible {
-  outline: 2px solid #141413;
-  outline-offset: 3px;
 }

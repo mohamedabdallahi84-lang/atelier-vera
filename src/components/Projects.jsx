@@ -27,7 +27,7 @@ export default function Projects({ foundIds, onSpotAnomaly }) {
   const isBug3Found = foundIds.includes('bug-3-maths');
 
   return (
-    <section id="projets">
+    <section id="realisations">
       <div className="container">
         <span className="section-label">02 / Chiffres &amp; Réalisations</span>
         <h2>Une production artisanale mesurée</h2>
@@ -35,7 +35,15 @@ export default function Projects({ foundIds, onSpotAnomaly }) {
         {/* Anomalie #3 : 4 + 5 + 3 = 12, mais le total affiché est 14 */}
         <div
           className={`stats-strip suspect-target ${isBug3Found ? 'found' : ''}`}
+          role="button"
+          tabIndex={0}
           onClick={() => onSpotAnomaly('bug-3-maths')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onSpotAnomaly('bug-3-maths');
+            }
+          }}
         >
           <div className="stat-card">
             <div className="stat-number">4</div>
@@ -56,29 +64,41 @@ export default function Projects({ foundIds, onSpotAnomaly }) {
         </div>
 
         <div className="projects-grid">
-          {PROJECTS.map((project) => (
-            <article
-              key={project.id}
-              className={`project-card ${
-                project.hasDateConflict ? `suspect-target ${isBug1Found ? 'found' : ''}` : ''
-              }`}
-              role="button"
-tabIndex={0}
-onClick={() => onSpotAnomaly('ID_ANOMALIE')}
-onKeyDown={(e) => {
-  if (e.key === 'Enter' || e.key === ' ') {
-    e.preventDefault();
-    onSpotAnomaly('ID_ANOMALIE');
-  }
-}}
-            >
-              <div>
-                <div className="project-tag">{project.tag}</div>
-                <h3>{project.title}</h3>
-                <p style={{ color: 'var(--ink-secondary)', fontSize: '0.94rem' }}>{project.desc}</p>
-              </div>
-            </article>
-          ))}
+          {PROJECTS.map((project) =>
+            project.hasDateConflict ? (
+              <article
+                key={project.id}
+                className={`project-card suspect-target ${isBug1Found ? 'found' : ''}`}
+                role="button"
+                tabIndex={0}
+                onClick={() => onSpotAnomaly('bug-1-date')}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onSpotAnomaly('bug-1-date');
+                  }
+                }}
+              >
+                <div>
+                  <div className="project-tag">{project.tag}</div>
+                  <h3>{project.title}</h3>
+                  <p style={{ color: 'var(--ink-secondary)', fontSize: '0.94rem' }}>
+                    {project.desc}
+                  </p>
+                </div>
+              </article>
+            ) : (
+              <article key={project.id} className="project-card">
+                <div>
+                  <div className="project-tag">{project.tag}</div>
+                  <h3>{project.title}</h3>
+                  <p style={{ color: 'var(--ink-secondary)', fontSize: '0.94rem' }}>
+                    {project.desc}
+                  </p>
+                </div>
+              </article>
+            )
+          )}
         </div>
       </div>
     </section>
